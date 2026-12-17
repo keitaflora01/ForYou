@@ -9,12 +9,14 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@lottiefiles/dotlottie-react": "^0.22.4",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "dotenv": "^18.0.10",
     "lucide-react": "^1.92.0",
+    "motion": "^15.0.3",
     "next": "16.5.1",
     "pg": "^8.23.1",
     "radix-ui": "^1.8.4",
