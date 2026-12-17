@@ -33,6 +33,7 @@
     "eslint-config-next": "16.5.1",
     "prisma": "7.10.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   },
   "packageManager": "pnpm@12.4.2"

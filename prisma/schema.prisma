@@ -1,7 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
   provider = "prisma-client"
@@ -10,4 +6,286 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+// ============================================
+// ENUMS
+// ============================================
+
+enum RecipientType {
+  PAPA
+  MAMAN
+  AMOUREUX
+  AMOUREUSE
+  FRERE
+  SOEUR
+  AMI
+  AMIE
+  ENFANT
+  COLLEGUE
+  AUTRE
+}
+
+enum CardOrigin {
+  TEMPLATE
+  AI
+}
+
+enum CardStatus {
+  DRAFT
+  READY
+  ARCHIVED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  EXPIRED
+  REFUNDED
+}
+
+enum PaymentProvider {
+  MERCY_PAY
+}
+
+enum DownloadFormat {
+  PNG
+  PDF
+}
+
+enum GenerationStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+// ============================================
+// SESSION ANONYME
+// ============================================
+
+model GuestSession {
+  id         String    @id @default(cuid())
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  lastSeenAt DateTime  @default(now())
+  revokedAt  DateTime?
+
+  cards      Card[]
+  downloads  Download[]
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([expiresAt])
+  @@index([lastSeenAt])
+  @@map("guest_sessions")
+}
+
+// ============================================
+// CATEGORIES
+// ============================================
+
+model Category {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  description String?
+  imageKey    String?
+  isActive    Boolean    @default(true)
+  position    Int        @default(0)
+
+  templates   Template[]
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([isActive, position])
+  @@map("categories")
+}
+
+// ============================================
+// MODELES DE CARTES
+// ============================================
+
+model Template {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  description     String?
+  previewImageKey String
+  baseDesign      Json
+
+  targetAudience  RecipientType?
+  isActive        Boolean  @default(false)
+  position        Int      @default(0)
+
+  categoryId      String
+  category        Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  cards           Card[]
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([categoryId, isActive, position])
+  @@index([targetAudience])
+  @@map("templates")
+}
+
+// ============================================
+// CARTES CREEES
+// ============================================
+
+model Card {
+  id              String        @id @default(cuid())
+  title           String?
+  origin          CardOrigin    @default(TEMPLATE)
+  status          CardStatus    @default(DRAFT)
+
+  recipientName   String
+  recipientType   RecipientType @default(AUTRE)
+  recipientEmail  String?
+  recipientPhone  String?
+
+  customMessage   String
+  customization   Json
+  designSnapshot  Json?
+
+  previewImageKey String?
+  finalImageKey   String?
+
+  // Null = téléchargement non encore débloqué
+  unlockedAt      DateTime?
+
+  guestSessionId  String
+  guestSession    GuestSession  @relation(fields: [guestSessionId], references: [id], onDelete: Restrict)
+
+  templateId      String?
+  template        Template?     @relation(fields: [templateId], references: [id], onDelete: SetNull)
+
+  payments        Payment[]
+  downloads       Download[]
+  aiGenerations   AIGeneration[]
+
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([guestSessionId, createdAt])
+  @@index([guestSessionId, status])
+  @@index([unlockedAt])
+  @@index([templateId])
+  @@map("cards")
+}
+
+// ============================================
+// PAIEMENTS
+// ============================================
+
+model Payment {
+  id                    String          @id @default(cuid())
+  amount                Int
+  currency              String          @default("XAF")
+
+  provider              PaymentProvider @default(MERCY_PAY)
+  status                PaymentStatus   @default(PENDING)
+
+  // Référence générée par notre plateforme
+  txRef                 String          @unique
+
+  // Référence de transaction fournie par Mercy Pay
+  providerTransactionId String?         @unique
+
+  checkoutUrl           String?
+  failureReason         String?
+
+  cardId                String
+  card                  Card            @relation(fields: [cardId], references: [id], onDelete: Restrict)
+
+  webhookEvents         PaymentWebhookEvent[]
+
+  paidAt                DateTime?
+  expiresAt             DateTime?
+
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  @@index([cardId, status])
+  @@index([status, createdAt])
+  @@map("payments")
+}
+
+// ============================================
+// EVENEMENTS WEBHOOK DE PAIEMENT
+// ============================================
+
+model PaymentWebhookEvent {
+  id                String    @id @default(cuid())
+
+  // Identifiant fourni par le prestataire, s'il existe
+  providerEventId   String?   @unique
+
+  eventType         String
+  payload           Json
+  signatureVerified Boolean   @default(false)
+
+  paymentId         String?
+  payment           Payment?  @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  processedAt       DateTime?
+  receivedAt        DateTime  @default(now())
+
+  @@index([paymentId])
+  @@index([processedAt])
+  @@map("payment_webhook_events")
+}
+
+// ============================================
+// HISTORIQUE DES TELECHARGEMENTS
+// ============================================
+
+model Download {
+  id             String         @id @default(cuid())
+  format         DownloadFormat
+  fileKey        String
+
+  cardId         String
+  card           Card           @relation(fields: [cardId], references: [id], onDelete: Restrict)
+
+  guestSessionId String
+  guestSession   GuestSession   @relation(fields: [guestSessionId], references: [id], onDelete: Restrict)
+
+  downloadedAt   DateTime       @default(now())
+
+  @@index([guestSessionId, downloadedAt])
+  @@index([cardId, downloadedAt])
+  @@map("downloads")
+}
+
+// ============================================
+// GENERATIONS IA
+// ============================================
+
+model AIGeneration {
+  id             String           @id @default(cuid())
+
+  prompt         String
+  provider       String
+  model          String?
+
+  status         GenerationStatus @default(PENDING)
+
+  resultImageKey String?
+  errorMessage   String?
+
+  cardId         String
+  card           Card             @relation(fields: [cardId], references: [id], onDelete: Restrict)
+
+  createdAt      DateTime         @default(now())
+  completedAt    DateTime?
+
+  @@index([cardId, createdAt])
+  @@index([status, createdAt])
+  @@map("ai_generations")
 }

@@ -34,3 +34,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+keita@nfs-server:~/Bureau/projet_solution/ForYou$ pnpm exec prisma migrate dev --name init_foryou --config prisma7.config.ts
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "foryou_db", schema "public" at "localhost:5432"
+
+Already in sync, no schema change or pending migration was found.
+
+keita@nfs-server:~/Bureau/projet_solution/ForYou$ pnpm exec prisma studio --config prisma7.config.ts
+Loaded Prisma config from prisma7.config.ts.
+
+
+## Prisma Studio is running at
+pnpm exec prisma studio --config prisma7.config.ts
+
+
