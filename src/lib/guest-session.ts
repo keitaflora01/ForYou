@@ -68,3 +68,20 @@ export async function getOrCreateGuestSession() {
 
   return session;
 }
+
+/**
+ * Lecture seule de la session courante (ne crée jamais de session ni de cookie).
+ * Utilisable dans les Server Components et les Route Handlers de lecture.
+ */
+export async function getCurrentGuestSession() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(COOKIE_NAME)?.value;
+  if (!token) return null;
+
+  const session = await prisma.guestSession.findUnique({
+    where: { tokenHash: hashToken(token) },
+  });
+
+  if (!session || session.revokedAt || session.expiresAt <= new Date()) return null;
+  return session;
+}

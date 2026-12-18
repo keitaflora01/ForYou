@@ -52,3 +52,33 @@ Loaded Prisma config from prisma7.config.ts.
 pnpm exec prisma studio --config prisma7.config.ts
 
 
+
+## Génération IA des cartes
+
+Parcours : `/creer` (description, destinataire, langue, photo facultative) → `/creer/[cardId]` (éditeur en calques).
+
+| Rôle | Fournisseur | Modèle (variable) |
+| --- | --- | --- |
+| Compréhension, textes (3 variantes), analyse photo, direction artistique | Gemini (`@google/genai`) | `GEMINI_MODEL` (défaut `gemini-3.5-flash`) |
+| Décor de la carte (sans texte, sans visage) | Cloudflare Workers AI (REST) | `CLOUDFLARE_IMAGE_MODEL` (défaut `@cf/black-forest-labs/flux-1-schnell`) |
+
+Variables requises : `GEMINI_API_KEY`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`.
+Variables optionnelles : `GEMINI_TIMEOUT_MS`, `GEMINI_CONCEPT_THINKING` (`LOW` par défaut), `CLOUDFLARE_IMAGE_STEPS` (4, max 8),
+`AI_SESSION_CONCEPTS_PER_DAY` (3), `AI_SESSION_IMAGES_PER_DAY` (6), `AI_GLOBAL_CONCEPTS_PER_DAY` (18), `AI_GLOBAL_IMAGES_PER_DAY` (50),
+`AI_REFERENCE_DIRS` (`cardsModel`), `STORAGE_LOCAL_DIR` (`.storage`).
+
+> Quota gratuit Gemini constaté : **20 requêtes / jour / modèle**. L'analyse des références consomme ce même quota.
+
+Commandes :
+
+```bash
+pnpm ai:references          # inventorie public/cardsModel et analyse les images nouvelles ou modifiées (cache en base)
+pnpm ai:references --scan   # inventaire seul, sans appel IA
+pnpm ai:references --force  # réanalyse toutes les références
+pnpm test                   # tests unitaires (fournisseurs simulés)
+pnpm test:integration       # base PostgreSQL réelle + fournisseurs simulés (nettoie ses propres données)
+pnpm test:live              # appels RÉELS Gemini + Cloudflare (consomme le quota gratuit)
+```
+
+Les photos personnelles et les décors générés sont stockés hors de `public/` (pilote local `.storage/`) et servis
+uniquement à la session propriétaire via `/api/cards/[cardId]/assets/[assetId]`.
