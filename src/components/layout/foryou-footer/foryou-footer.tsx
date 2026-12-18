@@ -25,9 +25,12 @@ const LABELS: Record<CardKind, string> = {
 }
 
 export default function ForyouFooter({
-  headline = ["Every wish deserves", "a card made just for you."],
-  intro = "Create, personalize and generate beautiful greeting cards in seconds, for birthdays, weddings, holidays or just to say thank you. Write the words, pick the style, send the love.",
-  note = ["foryou", "Cards made with love", "Lift me, there is", "a surprise for you"],
+  headline = ["Chaque vœu mérite", "une carte rien que pour toi."],
+
+  intro = "Crée, personnalise et génère de magnifiques cartes de vœux en quelques secondes, pour un anniversaire, un mariage, les fêtes ou simplement pour dire merci. Trouve les bons mots, choisis ton style et partage tes émotions.",
+
+  note = ["foryou", "Des cartes créées avec amour", "Soulève-moi, il y a", "une surprise pour toi"],
+
   email = "hello@foryou.com",
 }: ForyouFooterProps) {
   const root = useRef<HTMLElement | null>(null)
