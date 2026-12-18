@@ -2,6 +2,8 @@ import Link from "next/link";
 import HowItWorks from "@/components/landing/howItWorks";
 import { ArrowRight } from "lucide-react";
 import SantaDancing from "@/components/santa-dancing";
+import ForyouFooter from "@/components/layout/foryou-footer/foryou-footer";
+
 export default function HomePage() {
   return (
 
@@ -37,6 +39,7 @@ export default function HomePage() {
 
       </main>
       <HowItWorks />
+      <ForyouFooter/>
 
     </>
 
