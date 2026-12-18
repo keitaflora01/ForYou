@@ -51,8 +51,8 @@ export default function Navbar() {
                         <Search className="size-5" />
                     </Button>
                   
-                    <Button className="h-11 rounded-full bg-red-600 px-6 font-semibold text-white hover:bg-red-700">
-                        Créer une carte
+                    <Button asChild className="h-11 rounded-full bg-red-600 px-6 font-semibold text-white hover:bg-red-700">
+                        <Link href="/creer">Créer une carte</Link>
                     </Button>
                 </div>
             </nav>

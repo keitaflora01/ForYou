@@ -61,6 +61,16 @@ enum GenerationStatus {
   FAILED
 }
 
+enum AIGenerationKind {
+  CARD_CONCEPT
+  BACKGROUND_IMAGE
+}
+
+enum CardAssetKind {
+  PERSONAL_PHOTO
+  AI_BACKGROUND
+}
+
 // ============================================
 // SESSION ANONYME
 // ============================================
@@ -168,6 +178,7 @@ model Card {
   payments        Payment[]
   downloads       Download[]
   aiGenerations   AIGeneration[]
+  assets          CardAsset[]
 
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
@@ -270,11 +281,18 @@ model Download {
 model AIGeneration {
   id             String           @id @default(cuid())
 
+  kind           AIGenerationKind @default(BACKGROUND_IMAGE)
+
   prompt         String
   provider       String
   model          String?
 
   status         GenerationStatus @default(PENDING)
+
+  // Empreinte de la requête : évite de régénérer deux fois la même chose
+  requestHash    String?
+  // Résultat structuré validé (textes, direction artistique…)
+  output         Json?
 
   resultImageKey String?
   errorMessage   String?
@@ -283,9 +301,71 @@ model AIGeneration {
   card           Card             @relation(fields: [cardId], references: [id], onDelete: Restrict)
 
   createdAt      DateTime         @default(now())
+  startedAt      DateTime?
   completedAt    DateTime?
 
   @@index([cardId, createdAt])
   @@index([status, createdAt])
+  @@index([cardId, requestHash])
+  @@index([kind, createdAt])
   @@map("ai_generations")
+}
+
+// ============================================
+// FICHIERS D'UNE CARTE (photo originale, fond IA)
+// ============================================
+
+model CardAsset {
+  id         String        @id @default(cuid())
+  kind       CardAssetKind
+
+  storageKey String        @unique
+  mimeType   String
+  width      Int
+  height     Int
+  sizeBytes  Int
+  sha256     String
+
+  // Analyse visuelle (photo personnelle) produite par l'IA
+  analysis   Json?
+
+  cardId     String
+  card       Card          @relation(fields: [cardId], references: [id], onDelete: Restrict)
+
+  createdAt  DateTime      @default(now())
+
+  @@index([cardId, kind, createdAt])
+  @@map("card_assets")
+}
+
+// ============================================
+// REFERENCES ARTISTIQUES (analyses mises en cache)
+// ============================================
+
+model ReferenceImage {
+  id             String           @id @default(cuid())
+
+  // Chemin relatif au dossier public/, ex. "cardsModel/anniv1.jpeg"
+  path           String           @unique
+  sha256         String
+  mimeType       String
+  width          Int
+  height         Int
+
+  categories     String[]
+  styles         String[]
+
+  analysis       Json?
+  analysisModel  String?
+  analysisStatus GenerationStatus @default(PENDING)
+  analysisError  String?
+  analyzedAt     DateTime?
+
+  isActive       Boolean          @default(true)
+
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([isActive, analysisStatus])
+  @@map("reference_images")
 }
