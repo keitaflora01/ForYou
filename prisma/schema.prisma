@@ -12,6 +12,11 @@ datasource db {
 // ENUMS
 // ============================================
 
+enum UserRole {
+  USER
+  ADMIN
+}
+
 enum RecipientType {
   PAPA
   MAMAN
@@ -69,6 +74,64 @@ enum AIGenerationKind {
 enum CardAssetKind {
   PERSONAL_PHOTO
   AI_BACKGROUND
+}
+
+// ============================================
+// UTILISATEURS AUTHENTIFIES (administration)
+// Distincts des sessions anonymes des clients.
+// ============================================
+
+model User {
+  id               String        @id @default(cuid())
+  email            String        @unique
+  name             String?
+  passwordHash     String
+  role             UserRole      @default(USER)
+  isActive         Boolean       @default(true)
+
+  // Protection contre les tentatives répétées
+  failedLoginCount Int           @default(0)
+  lockedUntil      DateTime?
+  lastLoginAt      DateTime?
+
+  sessions         UserSession[]
+
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([role, isActive])
+  @@map("users")
+}
+
+model UserSession {
+  id         String    @id @default(cuid())
+  // Seule l'empreinte SHA-256 du jeton est stockée
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  lastSeenAt DateTime  @default(now())
+  revokedAt  DateTime?
+  userAgent  String?
+
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt  DateTime  @default(now())
+
+  @@index([userId, expiresAt])
+  @@map("user_sessions")
+}
+
+// ============================================
+// PARAMETRES NON SENSIBLES DE LA PLATEFORME
+// ============================================
+
+model PlatformSetting {
+  key       String   @id
+  value     Json
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+
+  @@map("platform_settings")
 }
 
 // ============================================
