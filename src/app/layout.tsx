@@ -15,7 +15,7 @@ const gochi = Gochi_Hand({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${interTight.variable} ${gochi.variable}`}>
+    <html lang="fr" className={`${interTight.variable} ${gochi.variable}`}>
       <body>{children}</body>
     </html>
   )

@@ -11,13 +11,14 @@ import {
   Medal,
   type LucideIcon,
 } from "lucide-react";
-import { events, templates } from "@/lib/events";
+import { events } from "@/lib/events";
+import { getActiveTemplates } from "@/services/template.service";
 import TemplatesBrowser from "@/components/template/templates-browser";
 
 const icons: Record<string, LucideIcon> = {
   noel: Snowflake,
   "nouvel-an": PartyPopper,
-  "saint-valentin": Heart,
+  amour: Heart,
   anniversaire: Cake,
   "fete-des-meres": Flower2,
   "fete-des-peres": Medal,
@@ -33,21 +34,26 @@ export default async function EventPage({
   const event = events.find((e) => e.slug === slug);
   if (!event) notFound();
 
-  const eventTemplates = templates.filter((t) => t.event === slug);
-  const Icon = icons[slug];
+  const dbTemplates = await getActiveTemplates(slug);
+  const eventTemplates = dbTemplates.map((t) => ({
+    id: t.id,
+    title: t.title,
+    description: t.description,
+    previewImageKey: t.previewImageKey,
+  }));
+
+  const Icon = icons[slug] ?? Sparkles;
   const others = events.filter((e) => e.slug !== slug);
 
   return (
     <main>
       <div className="mx-auto w-full max-w-7xl px-6 pt-6">
-        {/* Fil d'Ariane */}
         <nav className="flex items-center gap-2 text-sm text-slate-500">
           <Link href="/" className="hover:text-red-600">Accueil</Link>
           <ChevronRight className="size-4" />
           <span className="font-medium text-slate-800">{event.label}</span>
         </nav>
 
-        {/* Bandeau */}
         <section className="mt-6 mb-10 flex items-center justify-between overflow-hidden rounded-3xl bg-linear-to-br from-red-50 via-white to-red-100 px-8 py-12 lg:px-14">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-red-700 shadow-sm">
@@ -70,15 +76,13 @@ export default async function EventPage({
         </section>
       </div>
 
-      {/* Filtres + grille */}
       <TemplatesBrowser templates={eventTemplates} eventLabel={event.label} />
 
-      {/* Autres occasions */}
       <section className="mx-auto w-full max-w-7xl px-6 pb-20">
         <h2 className="text-3xl font-bold text-slate-800">Autres occasions</h2>
         <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
           {others.map((other) => {
-            const OtherIcon = icons[other.slug];
+            const OtherIcon = icons[other.slug] ?? Sparkles;
             return (
               <Link
                 key={other.slug}

@@ -78,6 +78,34 @@ async function main() {
   }
 
   console.log(`Catalogue initialisé : ${categories.length} catégories.`);
+
+  const templates = [
+    { title: "Joyeux Noël classique", slug: "noel-classique", category: "noel", image: "cardsModel/noel1.jpeg" },
+    { title: "Noël en famille", slug: "noel-famille", category: "noel", image: "cardsModel/noel2.jpeg" },
+    { title: "Anniversaire joyeux", slug: "anniversaire-joyeux", category: "anniversaire", image: "cardsModel/anniv1.jpeg" },
+    { title: "Anniversaire en fête", slug: "anniversaire-fete", category: "anniversaire", image: "cardsModel/anniv2.jpeg" },
+    { title: "Bonne année blanche", slug: "nouvel-an-blanc", category: "nouvel-an", image: "cardsModel/nouvel-an1.jpeg" },
+    { title: "Bonne année élégante", slug: "nouvel-an-elegant", category: "nouvel-an", image: "cardsModel/nouvel-an2.jpeg" },
+  ];
+
+  for (const [index, t] of templates.entries()) {
+    const category = await prisma.category.findUnique({ where: { slug: t.category } });
+    if (!category) continue;
+
+    await prisma.template.upsert({
+      where: { slug: t.slug },
+      update: { title: t.title, previewImageKey: t.image, isActive: true, position: index },
+      create: {
+        title: t.title,
+        slug: t.slug,
+        previewImageKey: t.image,
+        baseDesign: {},
+        isActive: true,
+        position: index,
+        categoryId: category.id,
+      },
+    });
+  }
 }
 
 main()

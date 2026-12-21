@@ -14,7 +14,7 @@ export type Template = {
 export const events = [
   { slug: "noel", label: "Noël", title: "Cartes de Noël", description: "Des mots doux, des voeux sincères et un peu de magie à partager." },
   { slug: "nouvel-an", label: "Nouvel An", title: "Cartes du Nouvel An", description: "Souhaite une belle année à ceux que tu aimes." },
-  { slug: "saint-valentin", label: "Saint-Valentin", title: "Cartes de Saint-Valentin", description: "Des mots doux pour la personne qui compte." },
+  { slug: "amour", label: "Saint-Valentin", title: "Cartes de Saint-Valentin", description: "Des mots doux pour la personne qui compte." },
   { slug: "anniversaire", label: "Anniversaire", title: "Cartes d'anniversaire", description: "Fais plaisir à quelqu'un le jour de son anniversaire." },
   { slug: "fete-des-meres", label: "Fête des mères", title: "Cartes de la fête des mères", description: "Dis merci à ta maman avec une jolie carte." },
   { slug: "fete-des-peres", label: "Fête des pères", title: "Cartes de la fête des pères", description: "Une carte pour dire merci à ton papa." },

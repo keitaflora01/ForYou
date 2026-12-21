@@ -7,7 +7,7 @@ import { Button } from "../ui/button";
 const links = [
   { label: "Noël", href: "/modeles/noel" },
   { label: "Nouvel An", href: "/modeles/nouvel-an" },
-  { label: "Saint-Valentin", href: "/modeles/saint-valentin" },
+{ label: "Saint-Valentin", href: "/modeles/amour" },
   { label: "Anniversaire", href: "/modeles/anniversaire" },
   { label: "Fête des mères", href: "/modeles/fete-des-meres" },
   { label: "Fête des pères", href: "/modeles/fete-des-peres" },

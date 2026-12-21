@@ -21,22 +21,26 @@ export default async function EditorPage({ params, searchParams }: EditorPagePro
 
   const customization = card?.customization;
   const colors = customization && typeof customization === "object" && !Array.isArray(customization)
-    ? customization as { backgroundColor?: unknown; textColor?: unknown }
+    ? customization as { backgroundColor?: unknown; textColor?: unknown; vertical?: unknown; horizontal?: unknown }
     : {};
 
   return (
-    <main className="min-h-screen bg-stone-50 px-4 py-8 sm:px-6 sm:py-12">
+    <main className="min-h-screen bg-red-50/40 px-4 py-6 sm:px-6">
       <CardEditor
         templateId={template.id}
         templateTitle={template.title}
         templateDescription={template.description}
         category={template.category.name}
+        categorySlug={template.category.slug}
+        previewImage={template.previewImageKey}
         cardId={card?.id}
         initialName={card?.recipientName}
         initialType={card?.recipientType ?? RecipientType.AUTRE}
         initialMessage={card?.customMessage}
         initialBackground={typeof colors.backgroundColor === "string" ? colors.backgroundColor : undefined}
         initialText={typeof colors.textColor === "string" ? colors.textColor : undefined}
+        initialVertical={colors.vertical === "top" || colors.vertical === "bottom" ? colors.vertical : "center"}
+        initialHorizontal={colors.horizontal === "left" || colors.horizontal === "right" ? colors.horizontal : "center"}
       />
     </main>
   );

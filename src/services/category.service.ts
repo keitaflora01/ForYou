@@ -4,6 +4,8 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 
 export async function getActiveCategories() {
+  "use cache";
+
   return prisma.category.findMany({
     where: {
       isActive: true,
@@ -33,6 +35,7 @@ export async function getActiveCategories() {
 }
 
 export async function getCategoryBySlug(slug: string) {
+  "use cache";
   return prisma.category.findFirst({
     where: {
       slug,
