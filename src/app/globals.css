@@ -4,6 +4,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  --font-inter-tight: "Arial", "Helvetica Neue", sans-serif;
+  --font-gochi: "Comic Sans MS", "Segoe Print", cursive;
+  --font-sans: "Arial", "Helvetica Neue", sans-serif;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

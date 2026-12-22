@@ -10,7 +10,8 @@ export const ADMIN_NAV = [
   { href: "/admin/templates", label: "Modèles", icon: "▤" },
   { href: "/admin/cards", label: "Cartes", icon: "✉" },
   { href: "/admin/downloads", label: "Téléchargements", icon: "↓" },
-  { href: "/admin/sessions", label: "Utilisateurs et sessions", icon: "◉" },
+  { href: "/admin/users", label: "Utilisateurs", icon: "♙" },
+  { href: "/admin/sessions", label: "Sessions anonymes", icon: "◉" },
   { href: "/admin/payments", label: "Paiements", icon: "₣" },
   { href: "/admin/ai-generations", label: "Générations IA", icon: "✦" },
   { href: "/admin/settings", label: "Paramètres", icon: "⚙" },
@@ -18,7 +19,6 @@ export const ADMIN_NAV = [
 
 function isActive(pathname: string, href: string) {
   if (href === "/admin") return pathname === "/admin";
-  if (href === "/admin/sessions") return pathname.startsWith("/admin/sessions") || pathname.startsWith("/admin/users");
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

@@ -87,7 +87,7 @@ export async function getRecentActivity(limit = 12): Promise<ActivityItem[]> {
   ]);
   const items: ActivityItem[] = [
     ...cards.map((c) => ({ at: c.createdAt, kind: "card" as const, label: `Carte ${c.origin === CardOrigin.AI ? "IA" : "modèle"} créée${c.title ? ` : ${c.title}` : ""}`, href: `/admin/cards/${c.id}` })),
-    ...downloads.map((d) => ({ at: d.downloadedAt, kind: "download" as const, label: `Téléchargement ${d.format}`, href: `/admin/downloads/${d.id}` })),
+    ...downloads.map((d) => ({ at: d.downloadedAt, kind: "download" as const, label: `Téléchargement ${d.format}`, href: "/admin/downloads" })),
     ...payments.map((p) => ({ at: p.createdAt, kind: "payment" as const, label: `Paiement ${p.txRef} — ${p.status}`, href: `/admin/payments/${p.id}` })),
     ...generations.map((g) => ({ at: g.createdAt, kind: "ai" as const, label: `Génération ${g.kind === "CARD_CONCEPT" ? "texte" : "image"} — ${g.status}`, href: `/admin/ai-generations/${g.id}` })),
   ];

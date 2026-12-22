@@ -1,0 +1,2 @@
+import {PageHeader,Panel} from "@/components/admin/ui"; import {TemplateForm} from "@/components/admin/forms"; import {listCategoryOptions} from "@/services/admin/admin-category.service";
+export default async function NewTemplate(){const categories=await listCategoryOptions();return <><PageHeader title="Nouveau modèle" description="Le design est validé côté serveur et sera publié selon le statut choisi."/><Panel>{categories.length?<TemplateForm categories={categories}/>:<p>Créez une catégorie avant d’ajouter un modèle.</p>}</Panel></>}

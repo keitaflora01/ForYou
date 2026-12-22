@@ -1,0 +1,2 @@
+import {getPlatformSettings,CARD_PRICE} from "@/services/settings.service"; import {PageHeader,Panel} from "@/components/admin/ui"; import {SettingsForm} from "@/components/admin/forms";
+export default async function SettingsPage(){const s=await getPlatformSettings();return <><PageHeader title="Paramètres" description="Informations non sensibles de la plateforme. Le tarif fixe reste 100 FCFA."/><Panel title="Présentation et publication"><SettingsForm settings={s} price={CARD_PRICE.label}/></Panel></>}

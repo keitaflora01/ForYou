@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "ai:references": "node --conditions=react-server --import tsx --env-file=.env scripts/sync-references.ts",
+    "admin:create": "node --conditions=react-server --import tsx --env-file=.env scripts/create-admin.ts",
     "test": "node --conditions=react-server --import tsx --test --test-concurrency=1 \"tests/unit/**/*.test.ts\"",
     "test:integration": "node --conditions=react-server --import tsx --env-file=.env --test --test-concurrency=1 \"tests/integration/**/*.test.ts\"",
     "test:live": "node --conditions=react-server --import tsx --env-file=.env --test --test-concurrency=1 \"tests/live/**/*.test.ts\""
