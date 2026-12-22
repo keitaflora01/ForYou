@@ -11,14 +11,17 @@ export default function HomePage() {
 
       <main className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-6 py-16 lg:grid-cols-2">
         <div>
-          <h1 className="text-6xl font-extrabold leading-[1.05] tracking-tight text-slate-800 lg:text-7xl ">
+          <h1 className="text-6xl leading-[1.05]  text-slate-800 lg:text-7xl ">
             Dis-le avec <br />
             une <span className="text-red-600">carte</span> qui <br />
             te ressemble
           </h1>
 
-          <div className="mt-8 max-w-md text-lg text-slate-500">
-            <p>Choisis un modèle, ajoute un prénom, et lIA trouve les mots justes pour toi.</p>
+          <div className="mt-8 max-w-md text-lg md:text-xl text-slate-500">
+            <p>Cree des cartes uniques pour ceux qui comptent <br/>
+              Choisis ton modele,personnalise ton message avec ou <br/>
+              sans IA et partage tes voeux en quelque clics.
+            </p>
           </div>
 
           <Link href="/modeles"

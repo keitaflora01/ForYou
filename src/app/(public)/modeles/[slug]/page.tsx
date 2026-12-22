@@ -1,89 +1,103 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTemplateBySlug } from "@/services/template.service";
+import {
+  ChevronRight,
+  Sparkles,
+  Snowflake,
+  PartyPopper,
+  Heart,
+  Cake,
+  Flower2,
+  Medal,
+  type LucideIcon,
+} from "lucide-react";
+import { events } from "@/lib/events";
+import { getActiveTemplates } from "@/services/template.service";
+import TemplatesBrowser from "@/components/template/templates-browser";
 
-type ModelPageProps = {
+const icons: Record<string, LucideIcon> = {
+  noel: Snowflake,
+  "nouvel-an": PartyPopper,
+  amour: Heart,
+  anniversaire: Cake,
+  "fete-des-meres": Flower2,
+  "fete-des-peres": Medal,
+};
+
+export default async function EventPage({
+  params,
+}: {
   params: Promise<{ slug: string }>;
-};
-
-const audienceLabels: Record<string, string> = {
-  PAPA: "Papa",
-  MAMAN: "Maman",
-  AMOUREUX: "Amoureux",
-  AMOUREUSE: "Amoureuse",
-  FRERE: "Frère",
-  SOEUR: "Sœur",
-  AMI: "Ami",
-  AMIE: "Amie",
-  ENFANT: "Enfant",
-  COLLEGUE: "Collègue",
-  AUTRE: "Tout public",
-};
-
-export async function generateMetadata({ params }: ModelPageProps): Promise<Metadata> {
+}) {
   const { slug } = await params;
-  const template = await getTemplateBySlug(slug);
 
-  if (!template) return { title: "Modèle introuvable | ForYou" };
+  const event = events.find((e) => e.slug === slug);
+  if (!event) notFound();
 
-  return {
-    title: `${template.title} | ForYou`,
-    description: template.description ?? `Découvrez le modèle ${template.title} et personnalisez votre carte sur ForYou.`,
-  };
-}
+  const dbTemplates = await getActiveTemplates(slug);
+  const eventTemplates = dbTemplates.map((t) => ({
+    id: t.id,
+    title: t.title,
+    description: t.description,
+    previewImageKey: t.previewImageKey,
+  }));
 
-export default async function TemplateDetailPage({ params }: ModelPageProps) {
-  const { slug } = await params;
-  const template = await getTemplateBySlug(slug);
-
-  if (!template) notFound();
+  const Icon = icons[slug] ?? Sparkles;
+  const others = events.filter((e) => e.slug !== slug);
 
   return (
-    <main className="min-h-screen bg-white px-5 py-10 sm:py-16">
-      <div className="mx-auto max-w-6xl">
-        <Link href="/modeles" className="inline-flex rounded text-sm font-medium text-green-700 hover:text-green-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700">
-          <span aria-hidden="true" className="mr-2">←</span> Retour aux modèles
-        </Link>
+    <main>
+      <div className="mx-auto w-full max-w-7xl px-6 pt-6">
+        <nav className="flex items-center gap-2 text-sm text-slate-500">
+          <Link href="/" className="hover:text-red-600">Accueil</Link>
+          <ChevronRight className="size-4" />
+          <span className="font-medium text-slate-800">{event.label}</span>
+        </nav>
 
-        <div className="mt-8 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="mx-auto w-full max-w-md">
-            <div className="flex aspect-[3/4] items-center justify-center overflow-hidden rounded-3xl border border-stone-200 bg-gradient-to-br from-rose-50 via-amber-50 to-emerald-50 p-8 shadow-xl shadow-stone-200/60">
-              <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl border border-white/80 bg-white/60 px-8 text-center backdrop-blur-sm">
-                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-green-800">ForYou · {template.category.name}</span>
-                <span className="mt-5 max-w-xs font-serif text-3xl font-semibold leading-tight text-stone-800">{template.title}</span>
-                <span className="mt-6 h-px w-12 bg-green-700/50" />
-                <span className="mt-5 text-sm text-stone-500">Aperçu bientôt disponible</span>
-              </div>
-            </div>
+        <section className="mt-6 mb-10 flex items-center justify-between overflow-hidden rounded-3xl bg-linear-to-br from-red-50 via-white to-red-100 px-8 py-12 lg:px-14">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-red-700 shadow-sm">
+              <Sparkles className="size-3.5" />
+              {eventTemplates.length} modèles à découvrir
+            </span>
+            <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-slate-800 lg:text-6xl">
+              {event.title}
+            </h1>
+            <p className="mt-3 max-w-md text-lg text-slate-500">{event.description}</p>
+            <p className="mt-5 flex items-center gap-2 text-sm text-slate-600">
+              <Sparkles className="size-4 text-red-600" />
+              Télécharge ta carte pour <strong className="text-slate-800">100 FCFA</strong>
+            </p>
           </div>
 
-          <section className="py-2">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-green-700">{template.category.name}</p>
-            <h1 className="mt-3 text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl">{template.title}</h1>
-            <p className="mt-5 whitespace-pre-line text-lg leading-8 text-stone-600">
-              {template.description || "Personnalisez ce modèle pour créer une carte qui vous ressemble."}
-            </p>
-
-            {template.targetAudience && (
-              <div className="mt-7">
-                <h2 className="text-sm font-semibold text-stone-900">Idéal pour</h2>
-                <p className="mt-2 inline-flex rounded-full bg-green-50 px-4 py-2 text-sm font-medium text-green-800">
-                  {audienceLabels[template.targetAudience] ?? "Tout public"}
-                </p>
-              </div>
-            )}
-
-            <Link
-              href={`/edit/${template.id}`}
-              className="mt-9 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-green-700 px-6 py-3 text-center font-semibold text-white transition hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700 sm:w-auto"
-            >
-              Personnaliser cette carte
-            </Link>
-            <p className="mt-3 text-sm text-stone-500">La personnalisation commence tout de suite, sans créer de compte.</p>
-          </section>
-        </div>
+          <div className="hidden size-56 shrink-0 items-center justify-center rounded-full bg-white/70 md:flex">
+            <Icon className="size-24 text-red-200" />
+          </div>
+        </section>
       </div>
+
+      <TemplatesBrowser templates={eventTemplates} eventLabel={event.label} />
+
+      <section className="mx-auto w-full max-w-7xl px-6 pb-20">
+        <h2 className="text-3xl font-bold text-slate-800">Autres occasions</h2>
+        <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+          {others.map((other) => {
+            const OtherIcon = icons[other.slug] ?? Sparkles;
+            return (
+              <Link
+                key={other.slug}
+                href={`/modeles/${other.slug}`}
+                className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 p-6 text-center transition hover:-translate-y-1 hover:border-red-200 hover:shadow-md"
+              >
+                <span className="flex size-12 items-center justify-center rounded-full bg-red-50">
+                  <OtherIcon className="size-6 text-red-600" />
+                </span>
+                <span className="font-semibold text-slate-800">{other.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
     </main>
   );
 }

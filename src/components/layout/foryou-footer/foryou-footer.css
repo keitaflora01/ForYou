@@ -115,9 +115,9 @@
 
 /* Le mot « foryou » : taille fluide, il remplit environ 90% de la largeur */
 .fy-word {
-  margin: 0; width: 100%;
+  margin: 0; width: 300%;
   display: flex; align-items: baseline; justify-content: center;
-  font-weight: 700; font-size: 29cqw; line-height: 1; letter-spacing: -0.04em;
+  font-weight: 700; font-size: 10cqw; line-height: 1; letter-spacing: -0.04em;
   /* ✏️ MODIFIÉ : couleur claire (avant : var(--red)) */
   color: var(--word);
   white-space: nowrap; user-select: none;

@@ -9,6 +9,8 @@ export type DraftCardInput = {
   customMessage: string;
   backgroundColor: string;
   textColor: string;
+  vertical: "top" | "center" | "bottom";
+  horizontal: "left" | "center" | "right";
 };
 
 const cardSelect = {
@@ -28,7 +30,7 @@ export async function getActiveTemplateById(templateId: string) {
     select: {
       id: true, title: true, description: true, previewImageKey: true,
       targetAudience: true, baseDesign: true,
-      category: { select: { name: true } },
+      category: { select: { name: true, slug: true } },
     },
   });
 }
@@ -48,6 +50,15 @@ function validateDraft(input: DraftCardInput): string | null {
   return null;
 }
 
+function buildCustomization(input: DraftCardInput) {
+  return {
+    backgroundColor: input.backgroundColor,
+    textColor: input.textColor,
+    vertical: input.vertical,
+    horizontal: input.horizontal,
+  };
+}
+
 export async function createDraftCard(input: DraftCardInput, guestSessionId: string, templateId: string) {
   const error = validateDraft(input);
   if (error) throw new Error(error);
@@ -62,7 +73,7 @@ export async function createDraftCard(input: DraftCardInput, guestSessionId: str
       recipientName: input.recipientName.trim(),
       recipientType: input.recipientType,
       customMessage: input.customMessage.trim(),
-      customization: { backgroundColor: input.backgroundColor, textColor: input.textColor },
+      customization: buildCustomization(input),
       designSnapshot: template.baseDesign,
       previewImageKey: template.previewImageKey,
       title: template.title,
@@ -85,9 +96,10 @@ export async function updateDraftCard(input: DraftCardInput, guestSessionId: str
   return prisma.card.update({
     where: { id: existing.id },
     data: {
-      recipientName: input.recipientName.trim(), recipientType: input.recipientType,
+      recipientName: input.recipientName.trim(),
+      recipientType: input.recipientType,
       customMessage: input.customMessage.trim(),
-      customization: { backgroundColor: input.backgroundColor, textColor: input.textColor },
+      customization: buildCustomization(input),
     },
     select: cardSelect,
   });

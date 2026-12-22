@@ -5,13 +5,13 @@ import { Search } from "lucide-react";
 import { Button } from "../ui/button";
 
 const links = [
-    { label: "Noël", href: "/noel" },
-    { label: "Nouvel An", href: "/nouvel-an" },
-    { label: "Saint-Valentin", href: "/saint-valentin" },
-    { label: "Anniversaire", href: "/anniversaire" },
-    { label: "Fête des mères", href: "/fete-des-meres" },
-    { label: "Fête des pères", href: "/fete-des-peres" },
-]
+  { label: "Noël", href: "/modeles/noel" },
+  { label: "Nouvel An", href: "/modeles/nouvel-an" },
+{ label: "Saint-Valentin", href: "/modeles/amour" },
+  { label: "Anniversaire", href: "/modeles/anniversaire" },
+  { label: "Fête des mères", href: "/modeles/fete-des-meres" },
+  { label: "Fête des pères", href: "/modeles/fete-des-peres" },
+];
 
 export default function Navbar() {
     const pathname = usePathname();
