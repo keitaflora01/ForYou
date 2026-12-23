@@ -14,6 +14,7 @@ import {
 import { events } from "@/lib/events";
 import { getActiveTemplates } from "@/services/template.service";
 import TemplatesBrowser from "@/components/template/templates-browser";
+import {Suspense} from "react";
 
 const icons: Record<string, LucideIcon> = {
   noel: Snowflake,
@@ -24,7 +25,7 @@ const icons: Record<string, LucideIcon> = {
   "fete-des-peres": Medal,
 };
 
-export default async function EventPage({
+async function EventContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -32,7 +33,7 @@ export default async function EventPage({
   const { slug } = await params;
 
   const event = events.find((e) => e.slug === slug);
-  if (!event) notFound();
+  if (!event)notFound();
 
   const dbTemplates = await getActiveTemplates(slug);
   const eventTemplates = dbTemplates.map((t) => ({
@@ -99,5 +100,19 @@ export default async function EventPage({
         </div>
       </section>
     </main>
+  );
+}
+
+export default function EventPage(props: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto w-full max-w-7xl px-6 py-12">
+          <div className="h-48 animate-pulse rounded-3xl bg-slate-100" />
+        </div>
+      }
+    >
+      <EventContent {...props} />
+    </Suspense>
   );
 }
