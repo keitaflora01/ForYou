@@ -125,8 +125,8 @@ function TemplateModeEditor(props: TemplateProps) {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <header className="mb-8 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-5">
+     <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link href="/" className="text-3xl font-extrabold tracking-tight text-slate-800">
             foryou<span className="text-red-600">.</span>
           </Link>
@@ -171,7 +171,7 @@ function TemplateModeEditor(props: TemplateProps) {
           <form id="editor-form" action={submit} className="mt-8 space-y-8">
             <div>
               <StepTitle n={1} text="À qui s'adresse ta carte ?" />
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="block text-sm font-medium text-slate-700">
                   Prénom du destinataire
                   <div className="relative mt-2">
@@ -316,7 +316,7 @@ function AIModeEditor({ ai, cardId, initialName, initialType }: AIProps) {
     });
   }
 
-  return <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+  return <div className="grid grid-cols-1 gap-8 *:min-w-0 lg:grid-cols-[1.1fr_0.9fr]">
     <section aria-label="Aperçu en direct" className="order-1 lg:sticky lg:top-8 lg:self-start">
       <AILayeredPreview cardId={cardId} custom={custom} backgroundColor={background} textColor={text}
         onPhotoChange={(patch) => setCustom((c) => (c.photo ? { ...c, photo: { ...c.photo, ...patch } } : c))} />
