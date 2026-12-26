@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search } from "lucide-react";
 import { Button } from "../ui/button";
+import { Suspense } from "react";
 
 const links = [
     { label: "Noël", href: "/modeles/noel" },
@@ -13,7 +14,7 @@ const links = [
     { label: "Fête des pères", href: "/modeles/fete-des-peres" },
 ];
 
-export default function Navbar() {
+function NavbarContent() {
     const pathname = usePathname();
     return (
         <header className="w-full bg-white">
@@ -78,4 +79,12 @@ export default function Navbar() {
             </ul>
         </header>
     )
+}
+
+export default function Navbar() {
+    return (
+        <Suspense fallback={<div className="h-24 w-full bg-white" />}>
+            <NavbarContent />
+        </Suspense>
+    );
 }
