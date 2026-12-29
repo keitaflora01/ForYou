@@ -12,11 +12,13 @@ function parseInput(data: FormData): DraftCardInput | string {
   const customMessage = String(data.get("customMessage") ?? "");
   const backgroundColor = String(data.get("backgroundColor") ?? "#fff7ed");
   const textColor = String(data.get("textColor") ?? "#292524");
+  const vertical = String(data.get("vertical") ?? "center") as DraftCardInput["vertical"]; // ajouté
+  const horizontal = String(data.get("horizontal") ?? "center") as DraftCardInput["horizontal"]; // ajouté
   if (!Object.values(RecipientType).includes(recipientType as RecipientType)) return "Type de destinataire invalide.";
   if (recipientName.trim().length < 1 || recipientName.length > 100) return "Le nom doit contenir entre 1 et 100 caractères.";
   if (customMessage.trim().length < 1 || customMessage.length > 500) return "Le message doit contenir entre 1 et 500 caractères.";
   if (!/^#[\da-f]{6}$/i.test(backgroundColor) || !/^#[\da-f]{6}$/i.test(textColor)) return "Couleur invalide.";
-  return { recipientName, recipientType: recipientType as RecipientType, customMessage, backgroundColor, textColor };
+  return { recipientName, recipientType: recipientType as RecipientType, customMessage, backgroundColor, textColor, vertical, horizontal }; // modifié
 }
 
 export async function saveCardDraft(data: FormData, templateId: string, cardId?: string): Promise<SaveDraftResult> {
