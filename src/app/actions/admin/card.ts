@@ -10,8 +10,8 @@ export async function setCardArchivedAction(id: string, archived: boolean): Prom
   await requireAdmin();
   try {
     await setCardArchived(String(id), archived === true);
-    revalidatePath("/admin/cards");
-    revalidatePath(`/admin/cards/${id}`);
+    revalidatePath("/gestion_foryou/cards");
+    revalidatePath(`/gestion_foryou/cards/${id}`);
     return { ok: true, message: archived ? "Carte archivée." : "Carte restaurée en brouillon." };
   } catch (error) {
     return toActionError("archive-card", error);

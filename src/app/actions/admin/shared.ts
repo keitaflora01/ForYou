@@ -28,7 +28,7 @@ export function revalidateCatalog() {
   revalidatePath("/modeles");
   revalidatePath("/modeles/[slug]", "page");
   revalidatePath("/edit/[templateId]", "page");
-  revalidatePath("/admin", "layout");
+  revalidatePath("/gestion_foryou", "layout");
 }
 
 export const str = (form: FormData, key: string) => String(form.get(key) ?? "").trim();

@@ -8,5 +8,5 @@ export async function POST(request: Request) {
   const store = await cookies();
   await revokeAdminToken(store.get(ADMIN_COOKIE)?.value);
   store.delete(ADMIN_COOKIE);
-  return Response.redirect(new URL("/admin/login?loggedOut=1", request.url), 303);
+  return Response.redirect(new URL("/gestion_foryou/login?loggedOut=1", request.url), 303);
 }

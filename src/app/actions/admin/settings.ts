@@ -17,7 +17,7 @@ export async function saveSettingsAction(_prev: AdminFormState, form: FormData):
       newCategoriesActiveByDefault: bool(form, "newCategoriesActiveByDefault"),
     }, admin.email);
     revalidatePath("/modeles");
-    revalidatePath("/admin", "layout");
+    revalidatePath("/gestion_foryou", "layout");
     return { ok: true, message: "Paramètres enregistrés." };
   } catch (error) {
     return toActionError("save-settings", error);

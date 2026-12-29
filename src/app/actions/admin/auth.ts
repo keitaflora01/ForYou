@@ -7,5 +7,5 @@ export async function logoutAdminAction() {
   const store = await cookies();
   await revokeAdminToken(store.get(ADMIN_COOKIE)?.value);
   store.delete(ADMIN_COOKIE);
-  redirect("/admin/login?loggedOut=1");
+  redirect("/gestion_foryou/login?loggedOut=1");
 }

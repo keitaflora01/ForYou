@@ -40,10 +40,10 @@ export async function saveTemplateAction(_prev: AdminFormState, form: FormData):
     const imageKey = file ? await storePublicImage(file, "templates") : null;
     if (id) {
       await updateTemplate(id, input, imageKey);
-      target = `/admin/templates/${id}?notice=${encodeURIComponent("Modèle mis à jour. Les cartes déjà créées conservent leur design.")}`;
+      target = `/gestion_foryou/templates/${id}?notice=${encodeURIComponent("Modèle mis à jour. Les cartes déjà créées conservent leur design.")}`;
     } else {
       const created = await createTemplate(input, imageKey!);
-      target = `/admin/templates/${created.id}?notice=${encodeURIComponent(input.isActive ? "Modèle créé et publié sur le site." : "Modèle créé (inactif : non visible sur le site).")}`;
+      target = `/gestion_foryou/templates/${created.id}?notice=${encodeURIComponent(input.isActive ? "Modèle créé et publié sur le site." : "Modèle créé (inactif : non visible sur le site).")}`;
     }
     revalidateCatalog();
   } catch (error) {
@@ -71,5 +71,5 @@ export async function deleteTemplateAction(id: string): Promise<AdminActionResul
   } catch (error) {
     return toActionError("delete-template", error);
   }
-  redirect(`/admin/templates?notice=${encodeURIComponent("Modèle supprimé.")}`);
+  redirect(`/gestion_foryou/templates?notice=${encodeURIComponent("Modèle supprimé.")}`);
 }

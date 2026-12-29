@@ -12,7 +12,7 @@ export function PageHeader({ title, description, crumbs, actions }: { title: str
       <div className="min-w-0">
         <nav aria-label="Fil d’Ariane" className="mb-2 text-xs text-stone-500">
           <ol className="flex flex-wrap items-center gap-1">
-            <li><Link href="/admin" className="hover:text-stone-900">Administration</Link></li>
+            <li><Link href="/gestion_foryou" className="hover:text-stone-900">Administration</Link></li>
             {crumbs?.map((c) => (
               <li key={c.label} className="flex items-center gap-1">
                 <span aria-hidden>/</span>

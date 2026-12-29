@@ -5,7 +5,7 @@ import { loginAdmin } from "@/services/admin/admin-auth.service";
 /** Connexion administrateur (formulaire HTML, fonctionne sans JavaScript). */
 export async function POST(request: Request) {
   const back = (error: string) =>
-    Response.redirect(new URL(`/admin/login?error=${encodeURIComponent(error)}`, request.url), 303);
+    Response.redirect(new URL(`/gestion_foryou/login?error=${encodeURIComponent(error)}`, request.url), 303);
 
   if (!isSameOrigin(request)) return new Response("Origine refusée", { status: 403 });
 
@@ -19,5 +19,5 @@ export async function POST(request: Request) {
   if (!result.ok) return back(result.error);
 
   (await cookies()).set(ADMIN_COOKIE, result.token, adminCookieOptions(result.expiresAt));
-  return Response.redirect(new URL("/admin", request.url), 303);
+  return Response.redirect(new URL("/gestion_foryou", request.url), 303);
 }

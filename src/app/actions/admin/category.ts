@@ -31,7 +31,7 @@ export async function saveCategoryAction(_prev: AdminFormState, form: FormData):
   } catch (error) {
     return toActionError("save-category", error);
   }
-  redirect(`/admin/categories?notice=${encodeURIComponent(notice)}`);
+  redirect(`/gestion_foryou/categories?notice=${encodeURIComponent(notice)}`);
 }
 
 export async function toggleCategoryAction(id: string, isActive: boolean): Promise<AdminActionResult> {

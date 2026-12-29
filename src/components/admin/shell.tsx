@@ -5,20 +5,20 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 
 export const ADMIN_NAV = [
-  { href: "/admin", label: "Vue d’ensemble", icon: "▦" },
-  { href: "/admin/categories", label: "Catégories", icon: "◧" },
-  { href: "/admin/templates", label: "Modèles", icon: "▤" },
-  { href: "/admin/cards", label: "Cartes", icon: "✉" },
-  { href: "/admin/downloads", label: "Téléchargements", icon: "↓" },
-  { href: "/admin/users", label: "Utilisateurs", icon: "♙" },
-  { href: "/admin/sessions", label: "Sessions anonymes", icon: "◉" },
-  { href: "/admin/payments", label: "Paiements", icon: "₣" },
-  { href: "/admin/ai-generations", label: "Générations IA", icon: "✦" },
-  { href: "/admin/settings", label: "Paramètres", icon: "⚙" },
+  { href: "/gestion_foryou", label: "Vue d’ensemble", icon: "▦" },
+  { href: "/gestion_foryou/categories", label: "Catégories", icon: "◧" },
+  { href: "/gestion_foryou/templates", label: "Modèles", icon: "▤" },
+  { href: "/gestion_foryou/cards", label: "Cartes", icon: "✉" },
+  { href: "/gestion_foryou/downloads", label: "Téléchargements", icon: "↓" },
+  { href: "/gestion_foryou/users", label: "Utilisateurs", icon: "♙" },
+  { href: "/gestion_foryou/sessions", label: "Sessions anonymes", icon: "◉" },
+  { href: "/gestion_foryou/payments", label: "Paiements", icon: "₣" },
+  { href: "/gestion_foryou/ai-generations", label: "Générations IA", icon: "✦" },
+  { href: "/gestion_foryou/settings", label: "Paramètres", icon: "⚙" },
 ] as const;
 
 function isActive(pathname: string, href: string) {
-  if (href === "/admin") return pathname === "/admin";
+  if (href === "/gestion_foryou") return pathname === "/gestion_foryou";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -47,7 +47,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
 
 function Brand() {
   return (
-    <Link href="/admin" className="flex items-center gap-2 px-3 py-1 text-white">
+    <Link href="/gestion_foryou" className="flex items-center gap-2 px-3 py-1 text-white">
       <span className="flex size-8 items-center justify-center rounded-lg bg-white text-sm font-bold text-stone-900">F</span>
       <span className="font-semibold">ForYou <span className="font-normal text-stone-400">Admin</span></span>
     </Link>
